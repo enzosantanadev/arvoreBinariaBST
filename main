@@ -1,0 +1,31 @@
+fun main() {
+    val arvore = ArvoreBinaria()
+
+    println("digite números para adicionar na árvore. Digite 'fim' para encerrar.")
+
+    while (true) {
+        print("número: ")
+        val entrada = readLine() ?: break
+        if (entrada.lowercase() == "fim") break
+        try {
+            val numero = entrada.toInt()
+            arvore.inserir(numero)
+        } catch (e: NumberFormatException) {
+            println("digite um número válido ou 'fim'.")
+        }
+    }
+
+    println("\n--- Percursos ---")
+    print("Em ordem: "); arvore.emOrdem(); println()
+    print("Pré-ordem: "); arvore.preOrdem(); println()
+    print("Pós-ordem: "); arvore.posOrdem(); println()
+
+    // BUSCA
+    println("\nDigite um valor para buscar na árvore:")
+    val valorBusca = readLine()?.toIntOrNull()
+    if (valorBusca != null) {
+        println(arvore.buscar(valorBusca))
+    } else {
+        println("valor inválido.")
+    }
+}
